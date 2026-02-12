@@ -1,0 +1,1 @@
+# srma-create-cli-template
