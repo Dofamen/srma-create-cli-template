@@ -1,0 +1,45 @@
+name: layered
+description: "Traditional layered Spring Boot architecture with Controller, Service, and Repository layers"
+architectureType: layered
+supportedSpringBootVersions: ["3.1.x", "3.2.x", "3.3.x"]
+supportedJavaVersions: [17, 21]
+buildTool: [maven, gradle]
+defaultDependencies:
+  - org.springframework.boot:spring-boot-starter-web
+  - org.springframework.boot:spring-boot-starter-validation
+optionalFeatures:
+  - name: database
+    type: choice
+    options: [postgres, mysql, none]
+    files:
+      enable:
+        - "src/main/resources/db/{{value}}/**"
+      disable:
+        - "src/main/resources/db/**"
+    dependencies:
+      postgres:
+        - org.springframework.boot:spring-boot-starter-data-jpa
+        - org.postgresql:postgresql
+      mysql:
+        - org.springframework.boot:spring-boot-starter-data-jpa
+        - com.mysql:mysql-connector-j
+  - name: security
+    type: boolean
+    dependencies:
+      true:
+        - org.springframework.boot:spring-boot-starter-security
+        - io.jsonwebtoken:jjwt-api:0.12.3
+        - io.jsonwebtoken:jjwt-impl:0.12.3
+        - io.jsonwebtoken:jjwt-jackson:0.12.3
+placeholders:
+  - PROJECT_NAME
+  - BASE_PACKAGE
+  - SPRING_BOOT_VERSION
+  - JAVA_VERSION
+postGenerateHooks:
+  - command: "{{buildTool}} clean install"
+    description: "Build the project to verify setup"
+    condition: "buildTool == 'maven'"
+  - command: "{{buildTool}} build"
+    description: "Build the project to verify setup"
+    condition: "buildTool == 'gradle'"

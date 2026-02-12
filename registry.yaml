@@ -1,0 +1,10 @@
+# Template registry for srma-create CLI
+# Update repository URL after pushing to your GitHub (e.g. https://github.com/Dofamen/srma-create-cli-template)
+
+repository: "https://github.com/Dofamen/srma-create-cli-template"
+defaultBranch: "main"
+
+templates:
+  - name: layered
+    description: "Traditional layered Spring Boot architecture with Controller, Service, and Repository layers"
+    path: "templates/layered"
